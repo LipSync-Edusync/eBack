@@ -1,0 +1,22 @@
+Django==6.0
+djangorestframework==3.16.1
+ffmpeg==1.4
+pydub==0.25.1
+SpeechRecognition
+deep-translator
+gtts
+numpy
+moviepy
+opencv-python
+mediapipe
+ffmpeg-python
+
+vakyansh
+librosa
+tqdm
+# face-recognition
+# pip install git+https://github.com/ageitgey/face_recognition_models
+
+torch>=1.13,<2.3
+torchvision>=0.14,<0.18
+torchaudio>=0.13,<2.3

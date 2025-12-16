@@ -1,0 +1,25 @@
+# Core
+numpy==1.23.5
+scipy==1.10.1
+opencv-python==4.8.1.78
+
+# Audio
+librosa==0.8.1
+soundfile
+pydub
+
+# Deep Learning (GPU)
+# torch>=1.13,<2.3
+# torchvision>=0.14,<0.18
+# torchaudio>=0.13,<2.3
+
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+
+# Face detection (used by Wav2Lip)
+face-alignment>=1.3,<1.5
+scikit-image>=0.19,<0.22
+
+
+# Utilities
+tqdm
+ffmpeg-python
