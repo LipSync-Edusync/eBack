@@ -11,7 +11,7 @@ DEBUG_PIPELINE = getattr(settings, "DEBUG_PIPELINE", False)
 
 logger = logging.getLogger("edu_sync.pipeline")
 
-WAV2LIP_PYTHON = os.path.join(settings.BASE_DIR, "wav2lip_env\Scripts\python.exe")
+WAV2LIP_PYTHON = os.path.join(settings.BASE_DIR, "wav2lip_env", "Scripts", "python.exe")
 
 if DEBUG_PIPELINE:
     logger.setLevel(logging.DEBUG)
