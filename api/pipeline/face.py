@@ -76,30 +76,32 @@ def detect_face_intervals(video_path):
     return face_intervals
 
 
-def merge_intervals(intervals, gap=1):
+def merge_intervals(intervals, gap=1.0, min_duration=0.3):
+    
     if not intervals:
         return []
 
-    intervals.sort(key=lambda x: x[0])
-    merged_intervals = []
+    intervals = sorted(intervals, key=lambda x: x[0])
 
-    current_start, current_duration, current_val = intervals[0]
-    current_end = current_start + current_duration
+    merged = []
+
+    cur_start, cur_dur, cur_val = intervals[0]
+    cur_end = cur_start + cur_dur
 
     for start, duration, val in intervals[1:]:
-        if val == current_val and start <= current_end + gap:
-            current_end = max(current_end, start + duration)
+        end = start + duration
+
+        if val == cur_val and start <= cur_end + gap:
+            cur_end = max(cur_end, end)
         else:
-            merged_intervals.append(
-                (current_start, current_end - current_start, current_val)
-            )
-            current_start = start
-            current_end = start + duration
-            current_val = val
+            if (cur_end - cur_start) >= min_duration:
+                merged.append((cur_start, cur_end - cur_start, cur_val))
 
-    merged_intervals.append(
-        (current_start, current_end - current_start, current_val)
-    )
+            cur_start, cur_end, cur_val = start, end, val
 
-    return merged_intervals
+    if (cur_end - cur_start) >= min_duration:
+        merged.append((cur_start, cur_end - cur_start, cur_val))
+
+    return merged
+
 
